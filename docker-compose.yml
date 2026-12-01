@@ -76,7 +76,17 @@ services:
       - catalog-service
       - orders-service
     ports:
-      - "10000:80"   # la página y Postman hablan con http://localhost:10000
+      - "10000:80"   # la API (Postman, scripts): http://localhost:10000
+
+  frontend:
+    # La carpeta del frontend debe estar junto a esta (../ultimate-figure-shop).
+    # Si está en otro lugar, define FRONTEND_PATH en el .env (ej: FRONTEND_PATH=C:/proyectos/ultimate-figure-shop)
+    build: ${FRONTEND_PATH:-../ultimate-figure-shop}
+    restart: unless-stopped
+    depends_on:
+      - gateway
+    ports:
+      - "3000:80"    # la página: http://localhost:3000
 
 volumes:
   pgdata:
