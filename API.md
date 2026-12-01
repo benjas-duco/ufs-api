@@ -45,6 +45,7 @@ Cada rol incluye lo de los anteriores. **Solo existe un admin**: el que se crea 
 | Método | Ruta | Quién | Qué hace |
 |---|---|---|---|
 | GET | `/api/figures` | público | Lista figuras (sin las `DELETED`). Filtros opcionales: `?brand=FIGMA&state=PRE_SALE&q=texto` |
+| GET | `/api/figures/featured` | público | Solo las figuras destacadas (sin las `DELETED`) |
 | GET | `/api/figures/{id}` | público | Detalle de una figura |
 | GET | `/api/tags` | público | Todos los tags que existen (lista de textos) |
 | POST | `/api/figures` | ADMIN | Crea una figura |
@@ -80,9 +81,13 @@ Figura (POST / PUT):
   "tags": ["vocaloid", "Miku"],
   "units": 10,
   "imageUrl": "https://...",
-  "description": "Texto largo"
+  "description": "Texto largo",
+  "featured": true,
+  "discountPercent": 15
 }
 ```
+
+`featured` (por defecto `false`) marca la figura como destacada. `discountPercent` es un **porcentaje** de 0 a 100 (por defecto `0`).
 
 Los tags se guardan en minúsculas. Los que todavía no existen se crean solos.
 
@@ -117,6 +122,7 @@ Comprar (POST /api/purchases):
 - El total y los precios los calcula siempre el servidor. Cada ítem de la compra guarda el precio del momento (`unitPrice`).
 - Cada ítem de una compra tiene su propio `sent`. Una compra está `completed` cuando todos sus ítems están enviados.
 - Un ítem de una figura en `PRE_SALE` no se puede marcar como enviado hasta que la figura salga de preventa.
+- `discountPercent` solo cuenta cuando la figura está en `ON_SALE`: en cualquier otro estado la API devuelve `0`. La API **no calcula el precio con descuento** (`price` es siempre el precio normal); eso lo hace el frontend.
 - Quitar una figura no borra la fila: la pasa a `DELETED`, desaparece del listado público y de los carritos. Un ADMIN puede verlas con `?state=DELETED`.
 - Quitar una compra de la cola no devuelve el stock; si hace falta, se corrige editando la figura.
 - Las compras guardan solo el id del usuario. `userNickname` se pide siempre al servicio de usuarios, así que es el nickname actual (si ese servicio no responde, sale `(usuario no disponible)`).

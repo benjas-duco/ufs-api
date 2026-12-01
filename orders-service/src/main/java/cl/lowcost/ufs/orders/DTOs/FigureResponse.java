@@ -17,5 +17,7 @@ public record FigureResponse(
         List<String> tags,
         Integer units,
         String imageUrl,
-        String description) {
+        String description,
+        boolean featured,
+        Integer discountPercent) {
 }

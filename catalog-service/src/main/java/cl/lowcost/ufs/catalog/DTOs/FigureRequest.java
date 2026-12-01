@@ -2,6 +2,7 @@ package cl.lowcost.ufs.catalog.DTOs;
 
 import cl.lowcost.ufs.catalog.Models.Brands;
 import cl.lowcost.ufs.catalog.Models.States;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -19,5 +20,7 @@ public record FigureRequest(
         List<@Size(max = 50) String> tags,
         @NotNull @Min(0) Integer units,
         @Size(max = 500) String imageUrl,
-        String description) {
+        String description,
+        Boolean featured,
+        @Min(0) @Max(100) Integer discountPercent) {
 }

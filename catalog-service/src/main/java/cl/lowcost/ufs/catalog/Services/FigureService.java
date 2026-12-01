@@ -80,6 +80,12 @@ public class FigureService {
     }
 
     @Transactional(readOnly = true)
+    public List<FigureResponse> featured() {
+        return figures.findByFeaturedTrueAndStateNotOrderByIdDesc(States.DELETED)
+                .stream().map(FigureResponse::from).toList();
+    }
+
+    @Transactional(readOnly = true)
     public List<String> listTags() {
         return tagRepo.findAllByOrderByName().stream().map(Tag::getName).toList();
     }
@@ -97,6 +103,8 @@ public class FigureService {
         f.setUnits(req.units());
         f.setImageUrl(req.imageUrl());
         f.setDescription(req.description());
+        f.setFeatured(Boolean.TRUE.equals(req.featured()));
+        f.setDiscountPercent(req.discountPercent() == null ? 0 : req.discountPercent());
 
         // Cada tag que no exista todavía se crea automáticamente
         f.getTags().clear();

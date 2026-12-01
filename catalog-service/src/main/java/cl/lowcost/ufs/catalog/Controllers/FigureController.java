@@ -38,6 +38,12 @@ public class FigureController {
         return figureService.list(brand, state, q, isAdmin(auth));
     }
 
+    // Público: solo las figuras destacadas (sin las DELETED)
+    @GetMapping("/featured")
+    public List<FigureResponse> featured() {
+        return figureService.featured();
+    }
+
     // Público (las figuras DELETED solo las ve un admin)
     @GetMapping("/{id}")
     public FigureResponse get(@PathVariable Integer id, Authentication auth) {

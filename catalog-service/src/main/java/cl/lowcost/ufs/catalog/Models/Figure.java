@@ -50,4 +50,13 @@ public class Figure {
 
     @Column(columnDefinition = "text")
     private String description;
+
+    // Figura destacada (para la portada o secciones especiales de la página)
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    private boolean featured;
+
+    // Porcentaje de descuento (0 a 100). Solo cuenta cuando state = ON_SALE.
+    // La API no calcula el precio con descuento: eso lo hace el frontend.
+    @Column(name = "discount_percent", nullable = false, columnDefinition = "integer default 0")
+    private Integer discountPercent = 0;
 }
